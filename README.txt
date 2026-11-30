@@ -1,0 +1,2 @@
+Shipping DMFG v2.2
+Back up v2.1 first. Replace index.html, sw.js, manifest.webmanifest and both icons in the existing repository, preserving paths. Do not uninstall or clear browser data. Open online, refresh and reopen until header shows v2.2. Existing storage key retained. Test a small count first. Reports compare against starting snapshot; changes during count are flagged. No automatic stock adjustments. Order Tracking not included.
