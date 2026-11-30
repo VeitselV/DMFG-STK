@@ -39,10 +39,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 .itemlink{background:none;color:var(--accent);padding:0;text-align:left;overflow-wrap:anywhere;min-width:0}.batchcount{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}.historyrow>div:first-child{min-width:0;overflow-wrap:anywhere}.historydesc{white-space:pre-wrap;color:#334155;font-size:13px;margin-top:4px}textarea{font:inherit;width:100%;border:1px solid #dbe1e9;border-radius:11px;padding:10px;resize:vertical}.batchtotal{gap:5px}.batchtotal strong{flex-shrink:0}@media(max-width:360px){.batchtotal{padding:10px 7px;font-size:13px}.batchcount{font-size:11px}}
 
 .weekrow{display:flex;align-items:center;gap:10px;padding:12px 8px;border-bottom:1px solid var(--line)}.weekrow input[type=checkbox],.pick input{width:23px;height:23px;flex-shrink:0;accent-color:#12805c}.weekrow.checked{background:#edf8f1}.weekrow label{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.weekrow label span{flex:1;overflow-wrap:anywhere}.pick{display:flex;align-items:center;gap:10px;padding:8px}.groupbox{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:9px}.groupbox summary{font-weight:750;cursor:pointer}.groupbox .historyrow{align-items:center}.groupbox select{font-size:12px;padding:7px;width:100%;margin-bottom:5px}.warn{background:#fff0dc;color:#854d0e;padding:10px;border-radius:9px;margin:10px 0}.weeklyactions{position:sticky;bottom:0;background:var(--panel);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;z-index:1}.weeklyactions button{flex:1}.reportline{padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+
+[hidden]{display:none!important}.menuwrap{position:relative;margin-left:auto}.menubtn{font-size:22px;line-height:1;padding:8px 13px}.popupmenu{position:absolute;right:0;top:100%;z-index:20;background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:8px;width:min(290px,80vw)}.popupmenu button{display:block;width:100%;text-align:left;margin:3px 0}.modeflag{font-size:12px;color:var(--muted)}.editing .modeflag{color:#a65b17;font-weight:700}#inventoryView:not(.editing) .batchgroup td:last-child,#inventoryView:not(.editing) .batchgroup th:last-child{display:none}#manageView:not(.editing) [data-listdelete],#manageView:not(.editing) [data-renamegroup],#manageView:not(.editing) [data-removegroup],#manageView:not(.editing) [data-assign]{display:none}#manageView:not(.editing) .groupbox .historyrow>div{display:none}.groupbox{scroll-margin-top:12px}.groupflash{outline:2px solid #2563eb;background:#eff6ff}.addfields{display:grid;gap:8px}.addfields .actions{flex-wrap:nowrap}.addfields button{white-space:normal}.historysearch{margin-bottom:10px}
 </style>
 </head>
 <body>
-<header><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Stock Management · v2.2</div></div><div class="actions"><button class="secondary small" id="exportBtn">Export</button><button class="secondary small" id="backupBtn">Backup</button></div></header>
+<header><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Stock Management · v2.2.1</div></div><div class="actions"><button class="secondary small" id="exportBtn">Export</button><button class="secondary small" id="backupBtn">Backup</button></div></header>
 <main>
 <div class="note" id="offlineNote">Your stock is saved on this device. No internet connection is needed for day-to-day use. Use <b>Backup</b> regularly to protect your data.</div>
 <section class="stats">
@@ -52,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 </section>
 <div class="tabs"><button class="tab active" data-tab="inventory">Inventory</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="manage">Manage lists</button><button class="tab" data-tab="weekly">Weekly Inventory</button></div>
 <section id="inventoryView" class="panel">
- <div class="panelhead"><h2>Inventory</h2><button id="addBtn">＋ Add package</button></div>
+ <div class="panelhead"><h2>Inventory</h2><span class="modeflag">View mode</span><div class="menuwrap"><button class="secondary menubtn" type="button" aria-label="Actions" aria-expanded="false" data-menu="inventoryMenu">⋮</button><div class="popupmenu" id="inventoryMenu" hidden><button class="secondary" data-mode>Switch to Edit Mode</button><button id="addBtn">＋ Add package</button></div></div></div>
  <div class="toolbar">
   <input id="search" placeholder="Search Item..." autocomplete="off">
   <select id="sort"><option value="batch">Sort: Batch A–Z</option><option value="item">Sort: Item A–Z</option><option value="amountDesc">Sort: Amount high–low</option><option value="amountAsc">Sort: Amount low–high</option><option value="recent">Sort: Recently added</option></select>
@@ -62,17 +64,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
  <div class="totalbar"><span>Filtered total</span><strong id="filteredTotal">0</strong></div>
  <div class="muted" id="resultCount" style="text-align:right;margin-top:4px"></div>
 </section>
-<section id="historyView" class="panel" hidden><div class="panelhead"><h2>Change history</h2><button class="secondary small" id="clearHistoryBtn">Clear history</button></div><div id="historyRows" class="historylist"></div></section>
+<section id="historyView" class="panel" hidden><div class="panelhead"><h2>Change history</h2><div class="menuwrap"><button class="secondary menubtn" type="button" aria-label="Actions" aria-expanded="false" data-menu="historyMenu">⋮</button><div class="popupmenu" id="historyMenu" hidden><button class="danger" id="clearHistoryBtn">Clear history</button></div></div></div><input class="historysearch" id="historySearch" placeholder="Search Item..." aria-label="Search history by Item"><div id="historyRows" class="historylist"></div></section>
 <section id="weeklyView" class="panel" hidden><div id="weeklyBody"></div></section>
 <section id="manageView" class="panel" hidden>
- <div class="panelhead"><h2>Manage lists</h2></div>
+ <div class="panelhead"><h2>Manage lists</h2><span class="modeflag">View mode</span><div class="menuwrap"><button class="secondary menubtn" type="button" aria-label="Actions" aria-expanded="false" data-menu="manageMenu">⋮</button><div class="popupmenu" id="manageMenu" hidden><button class="secondary" data-mode>Switch to Edit Mode</button><button class="secondary" data-addfield="newGroup">＋ Add group</button><button class="secondary" data-addfield="newItem">＋ Add item</button><button class="secondary" data-addfield="newBatch">＋ Add batch</button><button class="secondary" data-addfield="newPackage">＋ Add package type</button></div></div></div>
  <div class="formgrid">
-  <div><h3>Item groups</h3><div class="actions"><input id="newGroup" placeholder="New group name"><button id="addGroup">＋ Add group</button></div><div id="groupList"></div><h3 style="margin-top:16px">Items</h3><div class="field"><input id="newItem" placeholder="New item name"></div><button id="addItemBtn" style="margin-top:8px">＋ Add item</button><div id="itemsList" style="margin-top:12px"></div></div>
-  <div><h3>Batches</h3><div class="field"><input id="newBatch" placeholder="New batch name"></div><button id="addBatchBtn" style="margin-top:8px">＋ Add batch</button><div id="batchesList" style="margin-top:12px"></div></div>
-  <div class="field full"><h3>Package types</h3><div class="actions"><input id="newPackage" placeholder="e.g. 85 pcs" style="max-width:260px"><button id="addPackageBtn">＋ Add package type</button></div><div id="packagesList" style="margin-top:8px"></div></div>
+  <div><h3>Item groups</h3><div id="groupList"></div><h3 style="margin-top:16px">Items</h3><div id="itemsList" style="margin-top:12px"></div></div>
+  <div><h3>Batches</h3><div id="batchesList" style="margin-top:12px"></div></div>
+  <div class="field full"><h3>Package types</h3><div id="packagesList" style="margin-top:8px"></div></div>
  </div>
 </section>
-<footer>Stock Manager · Data stays in this browser on this device</footer>
+<dialog id="listAddDialog"><div class="modal"><div class="modalhead"><h2>Add list value</h2><button class="x" data-close="listAddDialog">×</button></div><div class="addfields"><div data-addform="newGroup" hidden><div class="actions"><input id="newGroup" placeholder="New group name"><button id="addGroup">＋ Add group</button></div></div><div data-addform="newItem" hidden><div class="field"><input id="newItem" placeholder="New item name"></div><button id="addItemBtn" style="margin-top:8px">＋ Add item</button></div><div data-addform="newBatch" hidden><div class="field"><input id="newBatch" placeholder="New batch name"></div><button id="addBatchBtn" style="margin-top:8px">＋ Add batch</button></div><div data-addform="newPackage" hidden><div class="actions"><input id="newPackage" placeholder="e.g. 85 pcs" style="max-width:260px"><button id="addPackageBtn">＋ Add package type</button></div></div></div></div></dialog><footer>Stock Manager · Data stays in this browser on this device</footer>
 </main>
 <dialog id="entryDialog"><form id="entryForm" class="modal">
  <div class="modalhead"><h2 id="entryTitle">Add package</h2><button type="button" class="x" data-close="entryDialog">✕</button></div>
@@ -124,7 +126,11 @@ function render(){
  const batches=[...new Set(db.batches.concat(entries.map(e=>e.batch)))].sort();
  const sel=document.getElementById('batchFilter'),prev=sel.value;sel.innerHTML='<option value="">All batches</option>'+batches.map(b=>`<option>${esc(b)}</option>`).join('');sel.value=batches.includes(prev)?prev:'';
  fillLists();
- document.getElementById('historyRows').innerHTML=db.history.length?db.history.slice(0,300).map(h=>`<div class="historyrow"><div><b>${esc(h.item)}</b> <span class="muted">· ${esc(h.batch)} · ${esc(h.package)}</span><div class="muted">${new Date(h.date).toLocaleString()} · ${esc(h.action)}</div>${h.description?`<div class="historydesc">${esc(h.description)}</div>`:""}</div><div class="${h.action==='Added'?'positive':h.action==='Deleted'?'negative':''}">${h.oldAmount!==null?`${h.oldAmount} → ${h.amount}`:h.action==='Deleted'?`Removed (${h.amount})`:`${h.amount} pcs`}</div></div>`).join(''):'<div class="empty">No changes recorded yet.</div>';
+ renderHistory();
+}
+function renderHistory(){
+ const q=document.getElementById('historySearch').value.trim().toLowerCase();const rows=q?db.history.filter(h=>String(h.item??'').toLowerCase().includes(q)):db.history.slice(0,300);
+ document.getElementById('historyRows').innerHTML=rows.length?rows.map(h=>`<div class="historyrow"><div><b>${esc(h.item)}</b> <span class="muted">· ${esc(h.batch)} · ${esc(h.package)}</span><div class="muted">${new Date(h.date).toLocaleString()} · ${esc(h.action)}</div>${h.description?`<div class="historydesc">${esc(h.description)}</div>`:""}</div><div class="${h.action==='Added'?'positive':h.action==='Deleted'?'negative':''}">${h.oldAmount!==null?`${h.oldAmount} → ${h.amount}`:h.action==='Deleted'?`Removed (${h.amount})`:`${h.amount} pcs`}</div></div>`).join(''):`<div class="empty">${q?'No matching history.':'No changes recorded yet.'}</div>`;
 }
 function fillLists(){
  const set=(id,arr)=>document.getElementById(id).innerHTML=[...new Set(arr)].sort().map(v=>`<option value="${esc(v)}">`).join('');
@@ -163,8 +169,8 @@ const allItems=()=>[...new Set([...db.items,...db.entries.map(e=>e.item)])].sort
 const groupOf=i=>Object.prototype.hasOwnProperty.call(db.assignments,i)?db.assignments[i]:'';
 const groupNames=()=>[...db.groups].sort(alpha);
 function renderGroups(){
- $('groupList').innerHTML=groupNames().map(g=>`<div class="historyrow"><b>${esc(g)}</b><div class="actions"><button class="secondary small" data-renamegroup="${esc(g)}">Rename</button><button class="danger small" data-removegroup="${esc(g)}">×</button></div></div>`).join('');
- $('itemsList').innerHTML=[...groupNames(),''].map(g=>{let items=allItems().filter(i=>groupOf(i)===g);return `<details class="groupbox" open><summary>${esc(g||'Ungrouped')} · ${items.length}</summary>${items.map(i=>`<div class="historyrow"><button class="itemlink" data-itemjump="${esc(i)}">${esc(i)}</button><div style="max-width:55%"><select aria-label="Item group" data-assign="${esc(i)}"><option value="">Ungrouped</option>${groupNames().map(n=>`<option value="${esc(n)}" ${n===g?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="danger small" data-listdelete="items" data-value="${esc(i)}">Remove</button></div></div>`).join('')}</details>`}).join('');
+ $('groupList').innerHTML=groupNames().map(g=>`<div class="historyrow"><button class="itemlink" data-groupjump="${esc(g)}">${esc(g)}</button><div class="actions"><button class="secondary small" data-renamegroup="${esc(g)}">Rename</button><button class="danger small" data-removegroup="${esc(g)}">×</button></div></div>`).join('');
+ $('itemsList').innerHTML=[...groupNames(),''].map(g=>{let items=allItems().filter(i=>groupOf(i)===g);return `<details class="groupbox" data-groupsection="${esc(g)}" open><summary>${esc(g||'Ungrouped')} · ${items.length}</summary>${items.map(i=>`<div class="historyrow"><button class="itemlink" data-itemjump="${esc(i)}">${esc(i)}</button><div style="max-width:55%"><select aria-label="Item group" data-assign="${esc(i)}"><option value="">Ungrouped</option>${groupNames().map(n=>`<option value="${esc(n)}" ${n===g?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="danger small" data-listdelete="items" data-value="${esc(i)}">Remove</button></div></div>`).join('')}</details>`}).join('');
 }
 $('addGroup').onclick=()=>{let g=$('newGroup').value.trim();if(!g)return;if(g.toLowerCase()==='ungrouped'||db.groups.some(x=>x.toLowerCase()===g.toLowerCase()))return alert('Group already exists or name is reserved.');db.groups.push(g);$('newGroup').value='';save()};
 $('manageView').addEventListener('change',e=>{if(e.target.hasAttribute('data-assign')){Object.defineProperty(db.assignments,e.target.dataset.assign,{value:e.target.value,writable:true,enumerable:true,configurable:true});save()}});
@@ -181,7 +187,12 @@ $('extraForm').onsubmit=e=>{e.preventDefault();let amount=Number($('extraAmount'
 
 document.getElementById('sort').value=db.sort||'item';
 document.getElementById('sort').addEventListener('change',()=>{db.sort=document.getElementById('sort').value;save()});
+document.getElementById('historySearch').addEventListener('input',renderHistory);
+function closeMenus(){document.querySelectorAll('.popupmenu').forEach(m=>m.hidden=true);document.querySelectorAll('[data-menu]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-menu]');if(b){const m=$(b.dataset.menu),open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',String(open));return}const mode=e.target.closest('[data-mode]');if(mode){const panel=mode.closest('.panel'),editing=panel.classList.toggle('editing');panel.querySelector('.modeflag').textContent=editing?'Edit mode':'View mode';mode.textContent=editing?'Switch to View Mode':'Switch to Edit Mode';closeMenus();return}const add=e.target.closest('[data-addfield]');if(add){document.querySelectorAll('[data-addform]').forEach(f=>f.hidden=f.dataset.addform!==add.dataset.addfield);closeMenus();$('listAddDialog').showModal();$(add.dataset.addfield).focus();return}const jump=e.target.closest('[data-groupjump]');if(jump){const target=[...document.querySelectorAll('[data-groupsection]')].find(x=>x.dataset.groupsection===jump.dataset.groupjump);if(target){target.open=true;target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.add('groupflash');setTimeout(()=>target.classList.remove('groupflash'),1600)}}if(!e.target.closest('.popupmenu')||e.target.closest('#addBtn,#clearHistoryBtn'))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+for(const [btn,input] of [['addGroup','newGroup'],['addItemBtn','newItem'],['addBatchBtn','newBatch'],['addPackageBtn','newPackage']]){$(btn).addEventListener('click',()=>{if(!$(input).value.trim())$('listAddDialog').close()});$(input).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(btn).click()}})}
 render();renderWeekly();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'  in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
