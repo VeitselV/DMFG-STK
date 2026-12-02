@@ -47,7 +47,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 </style>
 </head>
 <body>
-<header><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Shipping Management · v2.3.4.1</div></div><div class="actions"><button class="secondary small" id="exportBtn">Export</button><button class="secondary small" id="backupBtn">Backup</button></div></header>
+<header><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Shipping Management · v2.3.4.2</div></div><div class="actions"><button class="secondary small" id="exportBtn">Export</button><button class="secondary small" id="backupBtn">Backup</button></div></header>
 <main><div class="modulebar"><button class="tab active" id="moduleOrders">Orders</button><button class="tab" id="moduleStock">Inventory</button></div><section id="ordersModule"><div class="stats" id="orderStats"></div><div class="tabs"><button class="tab active" data-otab="active">Active orders</button><button class="tab" data-otab="history">History</button><button class="tab" data-otab="lists">Manage lists</button></div><div class="panel"><div class="panelhead"><h2>Orders</h2><span class="modeflag" id="orderModeFlag">View mode</span><div class="menuwrap"><button class="secondary menubtn" data-menu="orderMenu">⋮</button><div class="popupmenu" id="orderMenu" hidden><button id="orderAdd">Add order</button><button id="orderAddDelivery" hidden>Add delivery type</button><button id="orderAddCarrier" hidden>Add carrier</button><button class="secondary" id="orderMode">Switch to Edit Mode</button></div></div></div><div class="searchwrap" id="orderSearchWrap"><input id="orderSearch" placeholder="Search WO / SO..."><button type="button" class="searchclear" data-clearsearch="orderSearch" aria-label="Clear search">×</button></div><div class="orderfilters" id="orderFilters"><label>Location<select id="orderFilter"><option>All</option><option>Inside</option><option>Outside</option></select></label><label>Delivery type<select id="deliveryFilter"></select></label></div><div id="orderBody"></div></div></section><div id="stockModule" hidden>
 <div class="note" id="offlineNote">Your stock is saved on this device. No internet connection is needed for day-to-day use. Use <b>Backup</b> regularly to protect your data.</div>
 <section class="stats">
@@ -208,7 +208,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-menu]');if
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 for(const [btn,input] of [['addGroup','newGroup'],['addItemBtn','newItem'],['addBatchBtn','newBatch'],['addPackageBtn','newPackage']]){$(btn).addEventListener('click',()=>{if(!$(input).value.trim())$('listAddDialog').close()});$(input).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(btn).click()}})}
 render();renderWeekly();
-if('serviceWorker'  in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'  in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 let orderTab='active', orderEdit=false, orderFilter='All', deliveryFilter='', orderId=null, shipmentDraft=null;
 const norm=v=>String(v||'').trim().toUpperCase();
 const orderNum=v=>Number(String(v||'').match(/\d+/)?.[0]||Infinity);
