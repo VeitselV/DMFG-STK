@@ -1,7 +1,7 @@
-const CACHE='stock-manager-cache-v2.3.4.2';
+const CACHE='stock-manager-cache-v2.3.5';
 const ROOT=new URL('./',self.location.href).href;
 const INDEX=new URL('index.html',ROOT).href;
-const VERSION=[2,3,4,2];
+const VERSION=[2,3,5];
 async function validPage(response){
   if(!response || !response.ok || !(response.headers.get('content-type')||'').includes('text/html'))return false;
   const match=(await response.clone().text()).match(/Shipping Management · v(\d+(?:\.\d+)+)/);
