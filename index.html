@@ -45,10 +45,58 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 #reportDialog .modal{padding:0} .reportbrand{background:#172338;color:white;padding:15px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.reportbrand .brand{font-size:21px}.reportbrand .sub{margin-top:5px}.reportbrand .x{background:#ffffff20;color:white}.reportbody{padding:14px 16px}.reporttitle{font-size:21px;margin:0 0 2px}.reportdate{font-size:12px;color:var(--muted)}.reportrows{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0;padding:5px 0}.reportrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0}.reportrow span{color:#64748b;flex-shrink:0}.reportrow strong{text-align:right;overflow-wrap:anywhere;min-width:0}.reportshipped{font-size:17px}.reportshipped strong{color:#12805c}.reportshipped span{color:var(--ink);font-weight:750}#reportPhoto{display:block;width:100%;height:auto;max-height:42dvh;object-fit:contain;border-radius:10px;margin-top:10px;background:#f3f5f8}.reportcontrols{padding:0 16px 16px}.reportcontrols .formfoot{margin-top:10px}
 #reportDialog{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;overflow:auto} #reportDialog .modal{min-height:100%;box-sizing:border-box} #reportPhoto{object-fit:contain;max-width:100%;height:auto} .holdgroup{background:#e1e5eb;padding:10px;border-radius:12px;margin-top:12px}.holdgroup summary{cursor:pointer;font-weight:bold;padding:8px}.blindform{display:grid;gap:8px}.blindform input{width:100%;box-sizing:border-box} .searchwrap{position:relative;min-width:0;width:100%}.searchwrap input{width:100%;padding-right:44px;box-sizing:border-box}.searchclear{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border:0;background:transparent;color:#657184;font-size:23px;line-height:1}.searchwrap:has(input:placeholder-shown) .searchclear{visibility:hidden}@media(max-width:650px){.toolbar .searchwrap{grid-column:1/-1}} .adjustdelta{font-size:22px;font-weight:750}
  .stepper{display:flex;align-items:center;gap:8px}.stepper input{flex:1;min-width:0;text-align:center}.stepper button{min-width:42px}.selectedLength{background:#2563eb!important;color:white!important}#sizeButtons{margin:10px 0 14px}.segments{display:flex;height:8px;overflow:hidden;border-radius:8px;background:#e5e7eb}.segmentlabels{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;margin:5px 0 10px}.resetline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.packfooter{margin-top:auto;border-top:1px solid #d1d5db;padding-top:8px}#packReportDialog[open]{display:flex;flex-direction:column}#packReportBody{flex:1;display:flex;flex-direction:column;overflow:auto}</style>
+<style>
+.modulebar button{flex:1;min-width:0;padding:11px 7px;text-align:center;white-space:nowrap}
+#moduleSupplies{position:relative}
+#supplyBadge{display:inline-block;background:#ffedd5;color:#9a3412;font-size:11px;font-weight:800;border-radius:10px;margin-left:3px;padding:1px 5px;line-height:1.4;vertical-align:2px}
+.supplytabs .tab{flex:1;padding:10px 7px;white-space:nowrap}
+.supplyfilter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:8px 0}
+.supplyfilter select{min-width:0;font-size:13px}
+#supplyBody{margin-top:12px}
+.supplygroup{border:1px solid #dbe3ed;border-radius:12px;overflow:hidden;margin:10px 0}
+.supplygroup>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.supplygroup>summary::before{content:'▸';font-size:13px}
+.supplygroup[open]>summary::before{content:'▾'}
+.supplygroup>summary>span:first-child{flex:1}
+.supplycard{padding:12px;border-bottom:1px solid var(--line);background:#fff;overflow-wrap:anywhere}
+.supplycard:last-child{border:0}
+.supplycard.low{background:#fff5e8}
+.supplyhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.supplyhead h3{font-size:15px;margin:0;min-width:0;overflow-wrap:anywhere}
+.supplyqty{text-align:right;font-weight:800;font-size:16px;white-space:nowrap;color:var(--green)}
+.supplyqty.low{color:#a65b17}
+.supplymeta{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 9px}
+.supplybadge{display:inline-block;padding:3px 8px;border-radius:10px;background:#ffedd5;color:#9a3412;font-size:11px;font-weight:750;white-space:nowrap}
+.supplyLowNote{background:#fff0dc;border:1px solid #fed7aa;border-radius:9px;padding:10px;color:#9a3412;font-weight:650;margin:10px 0}
+.supply-actions{display:flex;gap:7px;flex-wrap:wrap}
+.supply-actions button{font-size:12px;padding:7px 9px}
+.supply-list-row{padding:11px 3px;border-bottom:1px solid var(--line);display:flex;gap:8px;justify-content:space-between;align-items:center}
+.supply-list-row>div:first-child{min-width:0;overflow-wrap:anywhere;flex:1}
+.supply-list-row .actions{flex-shrink:0}
+.supplyreportchoices{display:grid;gap:9px}
+#supplyReportDialog{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;overflow:auto}
+.supplyreporttable{width:100%;min-width:0;table-layout:fixed}
+.supplyreporttable th,.supplyreporttable td{padding:9px 4px;vertical-align:top;font-size:13px;overflow-wrap:anywhere}
+.supplyreporttable th:first-child{width:46%}
+.supplyreporttable th:nth-child(2){width:18%}
+.supplyreporttable th:nth-child(3){width:14%}
+.supplyreporttable th:last-child{width:22%}
+.supplyreporttable tr.low{background:#fff5e8}
+.supplyreporttable td.lowval{font-weight:800;color:#a65b17}
+.supplyreporttable small{display:block;font-size:10px;color:#718096}
+.supplymove-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,42%);align-items:center;gap:8px;margin:12px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.supplymove-row .stepper{gap:3px}
+.supplymove-row .stepper button{min-width:30px;padding:7px}
+.supplymove-row input{padding:9px 4px}
+#supplyItemDialog .field,#supplyReceiveDialog .field,#supplyMoveDialog .field{margin:10px 0}
+@media(max-width:380px){.modulebar{gap:5px}.modulebar button{font-size:13px;padding:10px 3px}#supplyBadge{font-size:10px;padding:1px 3px}.supplyreporttable th,.supplyreporttable td{font-size:12px;padding:8px 3px}.supplyqty{font-size:14px}}
+
+#suppliesModule button:disabled,#supplyMoveDialog button:disabled{opacity:.45;cursor:not-allowed}
+</style>
 </head>
 <body>
-<header><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Shipping Management · v2.3.7.1</div></div><div class="actions"><button class="secondary small" id="exportBtn">Export</button><button class="secondary small" id="backupBtn">Backup</button></div></header>
-<main><div class="modulebar"><button class="tab active" id="moduleOrders">Orders</button><button class="tab" id="moduleStock">Inventory</button></div><section id="ordersModule"><div class="stats" id="orderStats"></div><div class="tabs"><button class="tab active" data-otab="active">Active orders</button><button class="tab" data-otab="history">History</button><button class="tab" data-otab="lists">Manage lists</button></div><div class="panel"><div class="panelhead"><h2>Orders</h2><span class="modeflag" id="orderModeFlag">View mode</span><div class="menuwrap"><button class="secondary menubtn" data-menu="orderMenu">⋮</button><div class="popupmenu" id="orderMenu" hidden><button id="orderAdd">Add order</button><button id="orderAddDelivery" hidden>Add delivery type</button><button id="orderAddCarrier" hidden>Add carrier</button><button class="secondary" id="orderMode">Switch to Edit Mode</button></div></div></div><div class="searchwrap" id="orderSearchWrap"><input id="orderSearch" placeholder="Search WO / SO..."><button type="button" class="searchclear" data-clearsearch="orderSearch" aria-label="Clear search">×</button></div><div class="orderfilters" id="orderFilters"><label>Location<select id="orderFilter"><option>All</option><option>Inside</option><option>Outside</option></select></label><label>Delivery type<select id="deliveryFilter"></select></label></div><div id="orderReset" class="resetline" hidden></div><div id="orderBody"></div></div></section><div id="stockModule" hidden>
+<header><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Shipping Management · v2.3.8</div></div><div class="actions"><button class="secondary small" id="exportBtn">Export</button><button class="secondary small" id="backupBtn">Backup</button></div></header>
+<main><div class="modulebar"><button class="tab active" id="moduleOrders">Orders</button><button class="tab" id="moduleStock">Inventory</button><button class="tab" id="moduleSupplies">Supplies<span id="supplyBadge" hidden></span></button></div><section id="ordersModule"><div class="stats" id="orderStats"></div><div class="tabs"><button class="tab active" data-otab="active">Active orders</button><button class="tab" data-otab="history">History</button><button class="tab" data-otab="lists">Manage lists</button></div><div class="panel"><div class="panelhead"><h2>Orders</h2><span class="modeflag" id="orderModeFlag">View mode</span><div class="menuwrap"><button class="secondary menubtn" data-menu="orderMenu">⋮</button><div class="popupmenu" id="orderMenu" hidden><button id="orderAdd">Add order</button><button id="orderAddDelivery" hidden>Add delivery type</button><button id="orderAddCarrier" hidden>Add carrier</button><button class="secondary" id="orderMode">Switch to Edit Mode</button></div></div></div><div class="searchwrap" id="orderSearchWrap"><input id="orderSearch" placeholder="Search WO / SO..."><button type="button" class="searchclear" data-clearsearch="orderSearch" aria-label="Clear search">×</button></div><div class="orderfilters" id="orderFilters"><label>Location<select id="orderFilter"><option>All</option><option>Inside</option><option>Outside</option></select></label><label>Delivery type<select id="deliveryFilter"></select></label></div><div id="orderReset" class="resetline" hidden></div><div id="orderBody"></div></div></section><div id="stockModule" hidden>
 <div class="note" id="offlineNote">Your stock is saved on this device. No internet connection is needed for day-to-day use. Use <b>Backup</b> regularly to protect your data.</div>
 <section class="stats">
  <div class="stat"><small>Package entries</small><strong id="entryCount">0</strong></div>
@@ -78,7 +126,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
  </div>
 </section>
 <dialog id="listAddDialog"><div class="modal"><div class="modalhead"><h2>Add list value</h2><button class="x" data-close="listAddDialog">×</button></div><div class="addfields"><div data-addform="newGroup" hidden><div class="actions"><input id="newGroup" placeholder="New group name"><button id="addGroup">＋ Add group</button></div></div><div data-addform="newItem" hidden><div class="field"><input id="newItem" placeholder="New item name"></div><button id="addItemBtn" style="margin-top:8px">＋ Add item</button></div><div data-addform="newBatch" hidden><div class="field"><input id="newBatch" placeholder="New batch name"></div><button id="addBatchBtn" style="margin-top:8px">＋ Add batch</button></div><div data-addform="newPackage" hidden><div class="actions"><input id="newPackage" placeholder="e.g. 85 pcs" style="max-width:260px"><button id="addPackageBtn">＋ Add package type</button></div></div></div></div></dialog><footer>Stock Manager · Data stays in this browser on this device</footer>
-</div></main>
+</div>
+<section id="suppliesModule" hidden>
+ <section class="stats" id="supplyStats"></section>
+ <div class="tabs supplytabs"><button class="tab active" data-stab="stock">Stock</button><button class="tab" data-stab="history">History</button><button class="tab" data-stab="lists">Manage lists</button></div>
+ <section class="panel" id="supplyPanel">
+  <div class="panelhead"><h2 id="supplyTitle">Supply inventory</h2><span id="supplyMode" class="modeflag">View mode</span><div class="menuwrap"><button class="secondary menubtn" type="button" aria-label="Supply actions" aria-expanded="false" data-menu="supplyMenu">⋮</button><div class="popupmenu" id="supplyMenu" hidden>
+   <button class="secondary" id="supplyEditToggle">Switch to Edit Mode</button><button id="supplyAddGroup" hidden>＋ Add group</button><button id="supplyAddItem" hidden>＋ Add material</button><button class="secondary" id="supplyReportMenu">Generate stock report</button>
+  </div></div></div>
+  <div id="supplySearchArea"><div class="searchwrap"><input id="supplySearch" placeholder="Search material..." autocomplete="off" aria-label="Search supplies"><button type="button" class="searchclear" data-clearsearch="supplySearch" aria-label="Clear search">×</button></div>
+  <div class="supplyfilter" id="supplyFilters"><select id="supplyGroupFilter" aria-label="Filter material group"><option value="">All groups</option></select><select id="supplyStatusFilter" aria-label="Filter stock status"><option value="">All materials</option><option value="low">Low stock</option></select></div><div class="resetline" id="supplyReset" hidden><span class="muted">Search / filters active</span><button class="secondary small" id="supplyResetBtn">Reset filters</button></div></div>
+  <div id="supplyBody"></div>
+  <div id="supplyReportFooter" class="weeklyactions"><button id="supplyReportBtn">Generate stock report</button></div>
+ </section>
+ <footer>Supplies · Yard stock only · Saved on this device</footer>
+</section>
+</main>
 <dialog id="entryDialog"><form id="entryForm" class="modal">
  <div class="modalhead"><h2 id="entryTitle">Add package</h2><button type="button" class="x" data-close="entryDialog">✕</button></div>
  <div class="formgrid">
@@ -92,17 +155,53 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
  <div class="formfoot"><button type="button" class="secondary" data-close="entryDialog">Cancel</button><button type="submit" id="entrySave">Save package</button></div>
 </form></dialog>
 <dialog id="deleteDialog"><form id="deleteForm" class="modal"><div class="modalhead"><h2>Delete package</h2><button type="button" class="x" data-close="deleteDialog">✕</button></div><p id="deleteSummary"></p><div class="field"><label for="deleteReason">DESCRIPTION (OPTIONAL)</label><textarea id="deleteReason" rows="3" placeholder="e.g. Transfer to Fort Macleod"></textarea></div><div class="formfoot"><button type="button" class="secondary" data-close="deleteDialog">Cancel</button><button type="submit" class="danger">Delete package</button></div></form></dialog>
-<dialog id="backupDialog"><div class="modal"><div class="modalhead"><h2>Backup & restore</h2><button class="x" data-close="backupDialog">✕</button></div><p class="muted">Download a full backup file containing inventory, lists and history. Keep it somewhere safe.</p><div class="actions"><button id="downloadBackup">Download backup</button><label class="secondary" style="padding:11px 14px;border-radius:11px;font-weight:650;cursor:pointer">Restore backup<input id="restoreFile" type="file" accept="application/json" hidden></label></div></div></dialog>
+<dialog id="backupDialog"><div class="modal"><div class="modalhead"><h2>Backup & restore</h2><button class="x" data-close="backupDialog">✕</button></div><p class="muted">Download a full backup file containing orders, inventory, supplies, lists and history. Keep it somewhere safe.</p><div class="actions"><button id="downloadBackup">Download backup</button><label class="secondary" style="padding:11px 14px;border-radius:11px;font-weight:650;cursor:pointer">Restore backup<input id="restoreFile" type="file" accept="application/json" hidden></label></div></div></dialog>
 <dialog id="extraDialog"><form id="extraForm" class="modal"><div class="modalhead"><h2>Found extra package</h2><button type="button" class="x" data-close="extraDialog">×</button></div><div class="field"><label>Item</label><select id="extraItem" required></select><label>Batch</label><input id="extraBatch" list="batchOptions" required><label>Package type</label><input id="extraPackage" list="packageOptions" required><label>Quantity</label><input id="extraAmount" type="number" min="0" step="1" required></div><div class="formfoot"><button>Save extra package</button></div></form></dialog><dialog id="orderDialog"><form class="modal" id="orderForm"><div class="modalhead"><h2>Order details</h2><button type="button" class="x" data-close="orderDialog">×</button></div><label>Sales Order<input id="oso"></label><label>Work Order<input id="owo"></label><label>Note (optional)<input id="onote"></label><label>Storage location<select id="oloc"><option value="">Not assigned</option><option>Inside</option><option>Outside</option></select></label><label>Delivery type<select id="odelivery"></select></label><datalist id="orderPackages"></datalist><div id="orderLines"></div><label id="completeWrap" class="pick" hidden><input type="checkbox" id="productionComplete">Confirm production complete</label><button type="button" class="secondary" id="addOrderLine">+ Package type</button><div class="formfoot"><button>Save order</button></div></form></dialog><dialog id="shipDialog"><form class="modal" id="shipForm"><div class="modalhead"><h2>Ship order</h2><button type="button" class="x" data-close="shipDialog">×</button></div><label class="pick"><input type="checkbox" id="fullLoad" checked>Full load</label><div id="shipQuantities"></div><div class="carrierfields"><label>Carrier (optional)<select id="shipCarrier"></select></label><div id="otherCarrierFields" hidden><label>Carrier name<input id="otherCarrier" maxlength="150"></label><label class="pick"><input type="checkbox" id="saveCarrier" checked>Save to carrier list</label></div></div><div class="formfoot"><button>Continue to report</button></div></form></dialog><dialog id="reportDialog"><div class="modal"><div class="reportbrand"><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Calgary Manufacturing</div></div><button class="x" data-close="reportDialog" aria-label="Close report">×</button></div><div class="reportbody"><div id="reportInfo"></div><img id="reportPhoto" hidden alt="Shipment photo"></div><div class="reportcontrols"><div class="actions"><label class="photobtn">Camera<input id="cameraFile" type="file" accept="image/*" capture="environment" hidden></label><label class="photobtn">Gallery<input id="galleryFile" type="file" accept="image/*" hidden></label></div><div class="formfoot"><button id="reportBack" class="secondary">Back</button><button id="confirmShipment">Confirm shipment</button></div></div></div></dialog><dialog id="adjustDialog"><form class="modal" id="adjustForm"><div class="modalhead"><h2>Quantity adjustment</h2><button type="button" class="x" data-close="adjustDialog">×</button></div><p id="adjustSummary" class="muted"></p><div class="totalbar">Previous quantity <b id="adjustOld"></b></div><div class="totalbar">New quantity <b id="adjustNew"></b></div><div class="totalbar">Adjustment <b id="adjustDelta"></b></div><div class="field"><label>Description (optional)</label><textarea id="adjustDescription" rows="3" placeholder="e.g. Sold for WO 417462"></textarea></div><div class="formfoot"><button type="button" class="secondary" data-close="adjustDialog">Back</button><button>Save adjustment</button></div></form></dialog>
 <dialog id="holdDialog"><form class="modal" id="holdForm"><div class="modalhead"><h2 id="holdTitle">Put order on hold</h2><button type="button" class="x" data-close="holdDialog">×</button></div><p class="muted" id="holdSummary"></p><div class="field" id="holdStep1"><label>Reason</label><select id="holdReason"><option>TBD</option><option>Cancelled</option><option>Other</option></select></div><div class="field" id="holdStep2" hidden><label>Description (optional)</label><textarea id="holdDescription" rows="3" placeholder="Enter additional information..."></textarea></div><div class="formfoot"><button type="button" class="secondary" id="holdBack">Cancel</button><button id="holdNext">Next</button></div></form></dialog><dialog id="packDialog"><form class="modal" id="packForm"><div class="modalhead"><h2 id="packTitle">Add packages</h2><button type="button" class="x" onclick="this.closest('dialog').close()">×</button></div><div id="sizeFields"><label>Skid length (ft)<input id="packLength" type="number" min="1" step="1"></label><div class="actions" id="sizeButtons"></div></div><label>Quantity<div class="stepper"><button type="button" class="secondary" onclick="stepQty(this,-1)">−</button><input id="packQty" type="number" min="1" step="1" required value="1"><button type="button" class="secondary" onclick="stepQty(this,1)">+</button></div></label><div class="formfoot"><button>Add packages</button></div></form></dialog><dialog id="duplicateDialog"><div class="modal"><h2>Matching orders found</h2><div id="duplicateRows"></div><div class="formfoot"><button class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button id="duplicateSave">Save as separate order</button></div></div></dialog><dialog id="packReportDialog" style="position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;padding:0"><div class="reportbrand"><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Calgary Manufacturing</div></div><button class="x" onclick="this.closest('dialog').close()">×</button></div><div id="packReportBody" class="reportbody"></div></dialog><dialog id="blindDialog"><form id="blindEntryForm" class="modal"><h2 id="blindTitle"></h2><label>Batch<input id="blindBatch" list="blindBatchList" required></label><datalist id="blindBatchList"></datalist><label>Package type<input id="blindPackage" list="blindPackageList" required></label><datalist id="blindPackageList"></datalist><label>Quantity per package<input id="blindAmount" type="number" min="0" step="1" required></label><label>Number of packages</label><div class="actions"><button type="button" class="secondary" onclick="$('blindMult').value=Math.max(1,Number($('blindMult').value)-1)">−</button><input id="blindMult" type="number" min="1" step="1" required style="flex:1;width:70px"><button type="button" class="secondary" onclick="$('blindMult').value=Number($('blindMult').value)+1">+</button></div><div class="formfoot"><button type="button" class="secondary" onclick="$('blindDialog').close()">Cancel</button><button>Add / Save</button></div></form></dialog><dialog id="overDialog"><form method="dialog" class="modal"><h2>Production exceeds plan</h2><p class="warn">You are about to add more packages than originally planned.</p><div id="overRows"></div><div class="formfoot"><button class="secondary" value="no">Go back</button><button value="yes">Confirm &amp; add</button></div></form></dialog><dialog id="stockChangeDialog"><form method="dialog" class="modal"><div class="modalhead"><h2>Inventory count in progress</h2><button type="submit" class="x" value="no" aria-label="Close">×</button></div><p id="stockChangeMessage"></p><div class="note">You can continue. For blind counts, the comparison will be updated and any affected item already counted will be marked for a full recount.</div><div class="formfoot"><button class="secondary" value="no">Go back</button><button value="yes">Continue</button></div></form></dialog>
 <dialog id="finalCountDialog"><form method="dialog" class="modal"><div class="modalhead"><h2>Finalize inventory?</h2><button class="x" value="no" aria-label="Close">×</button></div><p>The full report will reveal expected and counted quantities. This count will be saved to Previous counts and cannot be recounted after finalizing.</p><p class="warn" id="finalCountWarning" hidden></p><div class="formfoot"><button class="secondary" value="no">Go back</button><button value="yes">Finalize report</button></div></form></dialog>
+<dialog id="supplyGroupDialog"><form class="modal" id="supplyGroupForm">
+ <div class="modalhead"><h2 id="supplyGroupTitle">Add group</h2><button type="button" class="x" data-close="supplyGroupDialog">×</button></div>
+ <div class="field"><label for="supplyGroupName">GROUP NAME</label><input id="supplyGroupName" maxlength="120" required placeholder="e.g. 2 × 4 Lumber"></div>
+ <div class="formfoot"><button type="button" class="secondary" data-close="supplyGroupDialog">Cancel</button><button>Save group</button></div>
+</form></dialog>
+<dialog id="supplyItemDialog"><form class="modal" id="supplyItemForm">
+ <div class="modalhead"><h2 id="supplyItemTitle">Add material</h2><button type="button" class="x" data-close="supplyItemDialog">×</button></div>
+ <div class="field"><label for="supplyItemName">ITEM NAME</label><input id="supplyItemName" maxlength="160" required placeholder="Enter material name"></div>
+ <div class="field"><label for="supplyItemGroup">GROUP</label><select id="supplyItemGroup"></select></div>
+ <div class="field"><label for="supplyPackageType">PACKAGE TYPE</label><input id="supplyPackageType" list="supplyPackageOptions" required maxlength="40" placeholder="Lift, Bundle, Pallet..."><datalist id="supplyPackageOptions"></datalist></div>
+ <div class="field"><label for="supplyDefaultAmount">DEFAULT UNITS PER PACKAGE (OPTIONAL)</label><input id="supplyDefaultAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Leave blank if variable"></div>
+ <div class="field"><label for="supplyMin">MINIMUM STOCK (PACKAGES)</label><input id="supplyMin" type="number" min="0" step="1" required value="0" inputmode="numeric"><div class="muted">Low stock when on hand is at or below this level.</div></div>
+ <div class="formfoot"><button type="button" class="secondary" data-close="supplyItemDialog">Cancel</button><button>Save material</button></div>
+</form></dialog>
+<dialog id="supplyReceiveDialog"><form class="modal" id="supplyReceiveForm">
+ <div class="modalhead"><h2>Receive supply</h2><button type="button" class="x" data-close="supplyReceiveDialog">×</button></div>
+ <h3 id="supplyReceiveName"></h3>
+ <div class="field"><label for="supplyReceiveAmount">UNITS PER PACKAGE (OPTIONAL)</label><input id="supplyReceiveAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Unknown"><div class="muted">Leave blank if the piece count is unknown.</div></div>
+ <div class="field"><label id="supplyReceiveQtyLabel" for="supplyReceiveQty">NUMBER OF PACKAGES</label><div class="stepper"><button type="button" class="secondary" onclick="stepQty(this,-1)">−</button><input id="supplyReceiveQty" type="number" min="1" max="1000" step="1" required value="1" inputmode="numeric"><button type="button" class="secondary" onclick="stepQty(this,1)">+</button></div></div>
+ <div class="totalbar">Total units <b id="supplyReceiveTotal"></b></div>
+ <div class="field"><label for="supplyReceiveNote">DESCRIPTION (OPTIONAL)</label><input id="supplyReceiveNote" maxlength="300" placeholder="e.g. Delivery received"></div>
+ <div class="formfoot"><button type="button" class="secondary" data-close="supplyReceiveDialog">Cancel</button><button id="supplyReceiveSave">Receive</button></div>
+</form></dialog>
+<dialog id="supplyMoveDialog"><form class="modal" id="supplyMoveForm">
+ <div class="modalhead"><h2>Move to production</h2><button type="button" class="x" data-close="supplyMoveDialog">×</button></div><h3 id="supplyMoveName"></h3>
+ <div id="supplyMoveRows"></div>
+ <div class="totalbar">Moving <b id="supplyMoving"></b></div><div class="totalbar">Remaining stock <b id="supplyMoveRemaining"></b></div><div class="supplyLowNote" id="supplyMoveWarning" hidden>Minimum stock level reached.</div>
+ <div class="field"><label for="supplyMoveNote">DESCRIPTION (OPTIONAL)</label><input id="supplyMoveNote" maxlength="300" placeholder="e.g. Production line 1"></div>
+ <div class="formfoot"><button type="button" class="secondary" data-close="supplyMoveDialog">Cancel</button><button id="supplyMoveSave">Confirm</button></div>
+</form></dialog>
+<dialog id="supplyDetailsDialog"><div class="modal"><div class="modalhead"><h2 id="supplyDetailsTitle">Packages</h2><button type="button" class="x" data-close="supplyDetailsDialog">×</button></div><div id="supplyDetailsRows"></div><div class="formfoot"><button class="secondary" data-close="supplyDetailsDialog">Close</button></div></div></dialog>
+<dialog id="supplyCorrectionDialog"><form class="modal" id="supplyCorrectionForm"><div class="modalhead"><h2 id="supplyCorrectionTitle">Correct package</h2><button type="button" class="x" data-close="supplyCorrectionDialog">×</button></div><p id="supplyCorrectionSummary"></p><div class="field" id="supplyCorrectionAmountField"><label for="supplyCorrectionAmount">ACTUAL UNITS (OPTIONAL)</label><input id="supplyCorrectionAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Unknown"></div><div class="field"><label for="supplyCorrectionReason">REASON (REQUIRED)</label><textarea id="supplyCorrectionReason" rows="2" maxlength="300" required placeholder="Reason for correction"></textarea></div><div class="formfoot"><button type="button" class="secondary" data-close="supplyCorrectionDialog">Cancel</button><button id="supplyCorrectionSave">Save correction</button></div></form></dialog>
+<dialog id="supplyConfirmDialog"><form method="dialog" class="modal"><div class="modalhead"><h2 id="supplyConfirmTitle"></h2><button class="x" value="no">×</button></div><p id="supplyConfirmText"></p><div class="formfoot"><button class="secondary" value="no">Go back</button><button id="supplyConfirmYes" value="yes">Confirm</button></div></form></dialog>
+<dialog id="supplyReportOptions"><div class="modal"><div class="modalhead"><h2>Supply stock report</h2><button class="x" data-close="supplyReportOptions">×</button></div><p class="muted">Report includes all groups, independent of current search and filters.</p><div class="supplyreportchoices"><button id="supplyFullReport">Full stock report</button><button class="secondary" id="supplyLowReport">Low stock report</button></div></div></dialog>
+<dialog id="supplyReportDialog"><div class="reportbrand"><div><div class="brand">SHIPPING <span>DMFG</span></div><div class="sub">Calgary Manufacturing</div></div><button class="x" data-close="supplyReportDialog" aria-label="Close report">×</button></div><div id="supplyReportBody" class="reportbody"></div></dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 const KEY='stock-manager-v1';
-const blank=()=>({entries:[],items:[],batches:[],packages:[],history:[],groups:[],assignments:{},weekly:null,reports:[],sort:"item",orders:[],carriers:[],deliveryTypes:["CPU","Del","FM"]});
+const blank=()=>({entries:[],items:[],batches:[],packages:[],history:[],groups:[],assignments:{},weekly:null,reports:[],sort:"item",orders:[],carriers:[],deliveryTypes:["CPU","Del","FM"],supplies:newSupplies()});
 let db=load(), editingId=null;
 function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Unable to save data. Storage may be full. Export a backup immediately.');throw e}render();renderWeekly()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Unable to save data. Storage may be full. Export a backup immediately.');throw e}render();renderWeekly();renderSupplies()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function plural(n,word){return n+' '+word+(n===1?'':'s')}
@@ -223,7 +322,7 @@ document.getElementById('clearHistoryBtn').onclick=()=>{if(confirm('Clear the ch
 document.getElementById('exportBtn').onclick=()=>{const rows=[['Item','Batch','Package','Amount'],...db.entries.map(e=>[e.item,e.batch,e.package,e.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv'}),'stock-inventory.csv')};
 document.getElementById('backupBtn').onclick=()=>document.getElementById('backupDialog').showModal();
 document.getElementById('downloadBackup').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'shipping-dmfg-backup.json');
-document.getElementById('restoreFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.entries)||!Array.isArray(data.history))throw Error();if(confirm('Replace the current local data with this backup?')){db={...blank(),...data};reportOpen=null;selecting=false;selection=new Set();blindClosed.clear();migrateBlind();document.getElementById('sort').value=db.sort||'item';save();renderOrders();document.getElementById('backupDialog').close();alert('Backup restored.')}}catch(e){alert('This backup file is not valid.')}ev.target.value=''};
+document.getElementById('restoreFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.entries)||!Array.isArray(data.history)||('supplies' in data&&!validSupplies(data.supplies)))throw Error();if(confirm('Replace the current local data with this backup?')){db={...blank(),...data};reportOpen=null;selecting=false;selection=new Set();blindClosed.clear();migrateBlind();resetSuppliesUi();document.getElementById('sort').value=db.sort||'item';save();renderOrders();document.getElementById('backupDialog').close();alert('Backup restored.')}}catch(e){alert('This backup file is not valid.')}ev.target.value=''};
 function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 
 
@@ -440,8 +539,8 @@ $('orderBody').onclick=e=>{let b=e.target.closest('[data-ord]');if(!b)return;let
 function addOrderList(kind){closeMenus();let t=prompt('New '+kind);if(t===null)return;t=t.trim();if(!t||t==='__other__')return;let list=kind==='carrier'?db.carriers:db.deliveryTypes;if(list.some(x=>norm(x)===norm(t)))return alert('Already exists.');list.push(t);orderSave()}
 $('orderAddDelivery').onclick=()=>addOrderList('delivery type');$('orderAddCarrier').onclick=()=>addOrderList('carrier');$('deliveryFilter').onchange=e=>{deliveryFilter=e.target.value;renderOrders()};
 $('orderSearch').oninput=renderOrders;$('orderFilter').onchange=e=>{orderFilter=e.target.value;renderOrders()};$('orderAdd').onclick=()=>{closeMenus();openOrder()};$('orderMode').onclick=()=>{orderEdit=!orderEdit;$('orderMode').textContent=orderEdit?'Switch to View Mode':'Switch to Edit Mode';$('orderModeFlag').textContent=orderEdit?'Edit mode':'View mode';renderOrders();closeMenus()};$('addOrderLine').onclick=()=>lineField();document.querySelectorAll('[data-otab]').forEach(b=>b.onclick=()=>{orderTab=b.dataset.otab;document.querySelectorAll('[data-otab]').forEach(x=>x.classList.toggle('active',x===b));renderOrders()});
-function switchModule(m){$('stockModule').hidden=m!=='stock';$('ordersModule').hidden=m!=='orders';$('exportBtn').hidden=m!=='stock';$('moduleOrders').classList.toggle('active',m==='orders');$('moduleStock').classList.toggle('active',m==='stock');closeMenus();renderOrders()}
-$('moduleOrders').onclick=()=>switchModule('orders');$('moduleStock').onclick=()=>switchModule('stock');switchModule('orders');
+function switchModule(m){$('stockModule').hidden=m!=='stock';$('ordersModule').hidden=m!=='orders';$('suppliesModule').hidden=m!=='supplies';$('exportBtn').hidden=m!=='stock';$('moduleOrders').classList.toggle('active',m==='orders');$('moduleStock').classList.toggle('active',m==='stock');$('moduleSupplies').classList.toggle('active',m==='supplies');closeMenus();if(m==='orders')renderOrders();if(m==='supplies')renderSupplies()}
+$('moduleOrders').onclick=()=>switchModule('orders');$('moduleStock').onclick=()=>switchModule('stock');$('moduleSupplies').onclick=()=>switchModule('supplies');
 document.addEventListener('click',e=>{let b=e.target.closest('[data-clearsearch]');if(!b)return;let input=$(b.dataset.clearsearch);input.blur();input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));});
 
 function stepQty(b,delta){let x=b.parentElement.querySelector('input'),n=Number(x.value)||0;x.value=Math.max(Number(x.min||0),Math.min(x.max===''?Number.MAX_SAFE_INTEGER:Number(x.max),n+delta));x.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -455,5 +554,250 @@ function updateInventoryReset(n){let q=$('search').value.trim(),f=Number(!!$('ba
 function updateOrderReset(matches){let q=$('orderSearch').value.trim(),f=orderTab==='active'?Number(orderFilter!=='All')+Number(!!deliveryFilter):0,el=$('orderReset');el.hidden=orderTab==='lists'||(!q&&!f);let n=db.orders.filter(o=>!o.closed&&matches(o)&&(!deliveryFilter||o.delivery===deliveryFilter)&&(orderFilter==='All'||o.loc===orderFilter)).length;el.innerHTML=resetMarkup(f,q,!n,'Search all orders')}
 $('inventoryReset').onclick=e=>{let b=e.target.closest('[data-reset]');if(!b)return;if(b.dataset.reset==='all')$('search').value='';$('batchFilter').value='';render()};
 $('orderReset').onclick=e=>{let b=e.target.closest('[data-reset]');if(!b)return;if(b.dataset.reset==='all')$('orderSearch').value='';orderFilter='All';deliveryFilter='';$('orderFilter').value='All';renderOrders()};
+// Supplies: independent yard-stock ledger, stored in the same backup.
+function newSupplies(){return {groups:[],items:[],entries:[],history:[]}}
+function validSupplies(s){
+ if(!s||!['groups','items','entries','history'].every(k=>Array.isArray(s[k])))return false;
+ const validId=x=>typeof x==='string'&&x.length>0,validName=x=>typeof x==='string'&&x.trim().length>0;
+ const qty=x=>x===null||(Number.isSafeInteger(x)&&x>0);
+ const ids=a=>a.every(x=>x&&validId(x.id))&&new Set(a.map(x=>x.id)).size===a.length;
+ if(!ids(s.groups)||!ids(s.items)||!ids(s.entries)||!ids(s.history))return false;
+ const groups=new Set(s.groups.map(g=>g.id)),items=new Set(s.items.map(i=>i.id));
+ return s.groups.every(g=>validName(g.name))&&s.items.every(i=>validName(i.name)&&validName(i.packageType)&&qty(i.defaultQty)&&Number.isSafeInteger(i.min)&&i.min>=0&&(i.groupId===''||groups.has(i.groupId)))&&s.entries.every(r=>items.has(r.itemId)&&qty(r.amount)&&!s.items.find(i=>i.id===r.itemId).archived)&&s.history.every(h=>typeof h.itemName==='string'&&typeof h.action==='string'&&typeof h.packageType==='string'&&Array.isArray(h.before)&&Array.isArray(h.after)&&[...h.before,...h.after].every(r=>r&&qty(r.amount)));
+}
+function supplyStore(){return db.supplies}
+let supplyTab='stock',supplyEdit=false,supplyGroupTarget=null,supplyItemTarget=null,supplyReceiveTarget=null,supplyMoveTarget=null,supplyDetailsTarget=null,supplyCorrectionTarget=null,supplyCorrectionMode='edit',supplyConfirmPending=false;
+const supplyCollapsed=new Set();
+const supplyNumber=n=>Number(n).toLocaleString('en-US');
+const supplyRows=id=>supplyStore().entries.filter(r=>r.itemId===id);
+const supplyGroupName=id=>supplyStore().groups.find(g=>g.id===id)?.name||'Ungrouped';
+const supplyActive=()=>supplyStore().items.filter(i=>!i.archived);
+function supplyPackageLabel(n,t){
+ const known={lift:'lifts',bundle:'bundles',pallet:'pallets',skid:'skids',rack:'racks',box:'boxes',crate:'crates',pack:'packs',package:'packages'};
+ const name=String(t||'Package'),lower=name.toLowerCase();
+ return supplyNumber(n)+' '+(known[lower]?(n===1?lower:known[lower]):name);
+}
+function supplyTotals(rows){return {count:rows.length,known:rows.reduce((n,r)=>n+(r.amount??0),0),unknown:rows.filter(r=>r.amount===null).length}}
+function supplyUnits(t){
+ if(!t.unknown)return supplyNumber(t.known)+' pcs';
+ if(!t.known)return 'Units unknown';
+ return supplyNumber(t.known)+' known pcs + unknown';
+}
+function supplyIsLow(i){return supplyRows(i.id).length<=i.min}
+function supplySortItems(items){return [...items].sort((a,b)=>alpha(a.name,b.name))}
+function supplyGroupOrder(){return [...supplyStore().groups].sort((a,b)=>alpha(a.name,b.name)).concat([{id:'',name:'Ungrouped'}])}
+function supplyGrouped(items,callback){
+ return supplyGroupOrder().map(g=>{const is=supplySortItems(items.filter(i=>i.groupId===g.id));return is.length?callback(g,is):''}).join('');
+}
+function supplyRenderBadge(){
+ const n=supplyActive().filter(supplyIsLow).length;$('supplyBadge').hidden=!n;$('supplyBadge').textContent=n;
+ $('moduleSupplies').setAttribute('aria-label',n?'Supplies — '+plural(n,'low stock material'):'Supplies');
+}
+function supplyRenderCard(i){
+ const t=supplyTotals(supplyRows(i.id)),low=t.count<=i.min,id=esc(i.id);
+ return `<article class="supplycard ${low?'low':''}"><div class="supplyhead"><h3>${esc(i.name)}</h3><div class="supplyqty ${low?'low':''}">${esc(supplyPackageLabel(t.count,i.packageType))}</div></div><div class="supplymeta"><span class="muted">Min: ${supplyNumber(i.min)} · ${esc(supplyUnits(t))}</span>${low?'<span class="supplybadge">Low stock</span>':''}</div><div class="supply-actions"><button class="secondary small" data-sact="receive" data-sid="${id}">＋ Receive</button><button class="small" data-sact="move" data-sid="${id}" ${t.count?'':'disabled'}>To production</button>${supplyEdit?'<button class="secondary small" data-sact="details" data-sid="'+id+'">Edit packages</button>':''}</div></article>`;
+}
+function renderSupplies(){
+ const s=supplyStore(),active=supplyActive(),low=active.filter(supplyIsLow).length;
+ supplyRenderBadge();
+ $('supplyStats').innerHTML=[['Materials',active.length],['Packages',s.entries.length],['Low stock',low]].map(([k,n])=>`<div class="stat"><small>${k}</small><strong ${k==='Low stock'&&n?'style="color:#a65b17"':''}>${supplyNumber(n)}</strong></div>`).join('');
+ $('supplyTitle').textContent={stock:'Supply inventory',history:'Supply history',lists:'Manage lists'}[supplyTab];
+ $('supplyMode').hidden=supplyTab==='history';$('supplyMode').textContent=supplyEdit?'Edit mode':'View mode';$('supplyMode').style.color=supplyEdit?'#a65b17':'';
+ $('supplyEditToggle').hidden=supplyTab==='history';$('supplyEditToggle').textContent=supplyEdit?'Switch to View Mode':'Switch to Edit Mode';
+ $('supplyAddGroup').hidden=supplyTab!=='lists'||!supplyEdit;$('supplyAddItem').hidden=supplyTab!=='lists'||!supplyEdit;
+ $('supplyReportMenu').hidden=supplyTab!=='stock';$('supplySearchArea').hidden=supplyTab==='lists';$('supplyFilters').hidden=supplyTab!=='stock';$('supplyReportFooter').hidden=supplyTab!=='stock';
+ const gs=$('supplyGroupFilter'),prev=gs.value;gs.innerHTML='<option value="">All groups</option>'+supplyGroupOrder().map(g=>`<option value="${esc(g.id||'__ungrouped__')}">${esc(g.name)}</option>`).join('');
+ gs.value=prev==='__ungrouped__'||s.groups.some(g=>g.id===prev)?prev:'';
+ let q=$('supplySearch').value.trim().toLowerCase(),gf=gs.value,sf=$('supplyStatusFilter').value;
+ $('supplyReset').hidden=supplyTab==='lists'||(!q&&(supplyTab!=='stock'||(!gf&&!sf)));
+ let html='';
+ if(supplyTab==='stock'){
+ const matches=active.filter(i=>(!q||i.name.toLowerCase().includes(q)||supplyGroupName(i.groupId).toLowerCase().includes(q))&&(!gf||i.groupId===(gf==='__ungrouped__'?'':gf))&&(!sf||supplyIsLow(i)));
+ html=supplyGrouped(matches,(g,is)=>`<details class="supplygroup" data-supply-group="${esc(g.id)}" ${q||!supplyCollapsed.has(g.id)?'open':''}><summary class="batchheading"><span>${esc(g.name)}</span><small>${plural(is.length,'material')}</small></summary>${is.map(supplyRenderCard).join('')}</details>`);
+ if(!active.length)html='<div class="empty">No supply materials yet.<br><button class="secondary" data-sact="setup" style="margin-top:12px">Set up materials</button></div>';
+ else if(!matches.length)html='<div class="empty">No matching materials.</div>';
+ }else if(supplyTab==='history'){
+  const rows=s.history.filter(h=>{const item=s.items.find(i=>i.id===h.itemId);return !q||[h.itemName,item?.name,h.groupName,h.action,h.description].some(v=>String(v||'').toLowerCase().includes(q))});
+  html=rows.map(h=>{
+   const before=supplyTotals(h.before),after=supplyTotals(h.after),delta=after.count-before.count,parts=delta>0?after:delta<0?before:null,item=s.items.find(i=>i.id===h.itemId);
+   const d=delta?(delta>0?'+':'−')+supplyPackageLabel(Math.abs(delta),h.packageType):'Correction';
+   return `<div class="historyrow"><div><b>${esc(h.itemName)}</b>${item&&item.name!==h.itemName?`<div class="muted">Now: ${esc(item.name)}</div>`:''}<div class="muted">${esc(h.groupName||'Ungrouped')} · ${esc(dateFmt(h.date))} · ${esc(h.action)}</div>${parts?`<div class="muted">${esc(supplyUnits(parts))}</div>`:`<div class="muted">${esc(supplyUnits(before))} → ${esc(supplyUnits(after))}</div>`}${h.description?`<div class="historydesc">${esc(h.description)}</div>`:''}</div><div class="${delta>0?'positive':delta<0?'negative':'muted'}" style="text-align:right;flex-shrink:0;max-width:42%">${esc(d)}</div></div>`
+  }).join('')||'<div class="empty">No matching history.</div>';
+ }else{
+  const actions=(kind,id)=>supplyEdit?`<div class="actions"><button class="secondary small" data-sact="edit${kind}" data-sid="${esc(id)}">Edit</button><button class="danger small" data-sact="remove${kind}" data-sid="${esc(id)}">Remove</button></div>`:'';
+  html=`<h3>Material groups</h3>${supplyGroupOrder().filter(g=>g.id).map(g=>`<div class="supply-list-row"><div><b>${esc(g.name)}</b><div class="muted">${plural(active.filter(i=>i.groupId===g.id).length,'material')}</div></div>${actions('Group',g.id)}</div>`).join('')||'<p class="muted">No groups yet.</p>'}
+  ${supplyEdit?'<button class="secondary small" data-sact="newGroup" style="margin:10px 0 14px">＋ Add group</button>':''}<h3 style="margin-top:14px">Materials</h3>
+  ${supplyGrouped(active,(g,is)=>`<div class="supplygroup"><div class="batchheading">${esc(g.name)}</div>${is.map(i=>`<div class="supplycard"><div class="supply-list-row" style="border:0;padding:0"><div><b>${esc(i.name)}</b><div class="muted">${esc(i.packageType)} · Min: ${i.min}${i.defaultQty===null?'':' · Default: '+supplyNumber(i.defaultQty)+' pcs'}</div></div>${actions('Item',i.id)}</div></div>`).join('')}</div>`)||'<p class="muted">No materials yet.</p>'}
+  ${supplyEdit?'<button class="secondary small" data-sact="newItem">＋ Add material</button>':''}
+  ${s.items.some(i=>i.archived)?`<details class="groupbox" style="margin-top:18px"><summary>Archived materials</summary>${supplySortItems(s.items.filter(i=>i.archived)).map(i=>`<div class="supply-list-row"><div><b>${esc(i.name)}</b><div class="muted">${esc(supplyGroupName(i.groupId))}</div></div>${supplyEdit?`<button class="secondary small" data-sact="restoreItem" data-sid="${esc(i.id)}">Restore</button>`:''}</div>`).join('')}</details>`:''}`;
+  if(!supplyEdit)html+='<p class="muted">Switch to Edit Mode to add or change groups and materials.</p>';
+ }
+ $('supplyBody').innerHTML=html;
+ $('supplyBody').querySelectorAll('[data-supply-group]').forEach(d=>d.ontoggle=()=>{if(d.open)supplyCollapsed.delete(d.dataset.supplyGroup);else supplyCollapsed.add(d.dataset.supplyGroup)});
+}
+function setSupplyTab(tab){
+ supplyTab=tab;supplyEdit=false;$('supplySearch').value='';$('supplyGroupFilter').value='';$('supplyStatusFilter').value='';
+ document.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('active',b.dataset.stab===tab));closeMenus();renderSupplies();
+}
+function supplyFind(id){return supplyStore().items.find(i=>i.id===id)}
+function supplyNewId(rows){let id;do{id=uid()}while(rows.some(r=>r.id===id));return id}
+function supplySave(){save()}
+function supplyOptionalAmount(id){
+ const raw=String($(id).value).trim();return raw===''?null:Number(raw)
+}
+function supplyValidQty(x){return x===null||Number.isSafeInteger(x)&&x>0}
+function supplyRecord(action,item,before,after,description=''){
+ const s=supplyStore();s.history.unshift({id:supplyNewId(s.history),date:new Date().toISOString(),action,itemId:item.id,itemName:item.name,groupName:supplyGroupName(item.groupId),packageType:item.packageType,before:clone(before),after:clone(after),description});
+}
+function openSupplyGroup(id=null){
+ const g=supplyStore().groups.find(g=>g.id===id);supplyGroupTarget=g?.id||null;
+ $('supplyGroupTitle').textContent=g?'Edit group':'Add group';$('supplyGroupName').value=g?.name||'';$('supplyGroupDialog').showModal();
+}
+$('supplyGroupForm').onsubmit=e=>{
+ e.preventDefault();const s=supplyStore(),name=$('supplyGroupName').value.trim();
+ if(!name||name.toLowerCase()==='ungrouped'||s.groups.some(g=>g.id!==supplyGroupTarget&&g.name.toLowerCase()===name.toLowerCase()))return alert('Use a unique group name.');
+ const g=s.groups.find(g=>g.id===supplyGroupTarget);if(g)g.name=name;else s.groups.push({id:supplyNewId(s.groups),name});
+ $('supplyGroupDialog').close();supplySave();
+};
+function openSupplyItem(id=null){
+ const i=supplyFind(id);supplyItemTarget=i?.id||null;
+ $('supplyItemTitle').textContent=i?'Edit material':'Add material';$('supplyItemName').value=i?.name||'';
+ $('supplyItemGroup').innerHTML='<option value="">Ungrouped</option>'+supplyGroupOrder().filter(g=>g.id).map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+ $('supplyItemGroup').value=i?.groupId||'';$('supplyPackageType').value=i?.packageType||'Lift';
+ $('supplyPackageOptions').innerHTML=unique(['Lift','Bundle','Pallet',...supplyStore().items.map(x=>x.packageType)]).map(t=>`<option value="${esc(t)}">`).join('');
+ $('supplyDefaultAmount').value=i?.defaultQty??'';$('supplyMin').value=i?.min??0;
+ $('supplyItemDialog').showModal();
+}
+$('supplyItemForm').onsubmit=e=>{
+ e.preventDefault();const s=supplyStore(),name=$('supplyItemName').value.trim(),groupId=$('supplyItemGroup').value,packageType=$('supplyPackageType').value.trim(),defaultQty=supplyOptionalAmount('supplyDefaultAmount'),min=Number($('supplyMin').value);
+ if(!name||!packageType||!supplyValidQty(defaultQty)||$('supplyMin').value===''||!Number.isSafeInteger(min)||min<0||(groupId&&!s.groups.some(g=>g.id===groupId)))return alert('Check the material fields.');
+ if(s.items.some(i=>i.id!==supplyItemTarget&&i.groupId===groupId&&i.name.toLowerCase()===name.toLowerCase()))return alert('A material with this name already exists in this group, including archived materials.');
+ const i=supplyFind(supplyItemTarget),data={name,groupId,packageType,defaultQty,min};
+ if(i)Object.assign(i,data);else s.items.push({id:supplyNewId(s.items),...data,archived:false});
+ $('supplyItemDialog').close();supplySave();
+};
+async function supplyConfirm(title,description,button='Confirm'){
+ if(supplyConfirmPending)return false;supplyConfirmPending=true;
+ try{$('supplyConfirmTitle').textContent=title;$('supplyConfirmText').textContent=description;$('supplyConfirmYes').textContent=button;return await dialogYes('supplyConfirmDialog')}finally{supplyConfirmPending=false}
+}
+async function supplyRemoveGroup(id){
+ const s=supplyStore(),g=s.groups.find(x=>x.id===id);if(!g)return;
+ if(s.items.some(i=>i.groupId===id))return alert('Move all materials to another group before removing this group, including archived materials.');
+ if(!await supplyConfirm('Remove group?','Remove '+g.name+'?','Remove'))return;
+ s.groups=s.groups.filter(x=>x.id!==id);supplyCollapsed.delete(id);supplySave();
+}
+async function supplyArchive(id){
+ const i=supplyFind(id);if(!i||i.archived)return;
+ if(supplyRows(id).length)return alert('This material still has stock. Move it to production or correct the stock before archiving.');
+ if(!await supplyConfirm('Archive material?','Hide '+i.name+' from stock and reports? Its history will be kept and it can be restored.','Archive'))return;
+ i.archived=true;supplySave();
+}
+function updateSupplyReceive(){
+ const i=supplyFind(supplyReceiveTarget),qty=Number($('supplyReceiveQty').value),amount=supplyOptionalAmount('supplyReceiveAmount');
+ $('supplyReceiveTotal').textContent=amount===null?'Unknown':supplyValidQty(amount)&&Number.isSafeInteger(qty*amount)?supplyNumber(qty*amount)+' pcs':'—';
+ $('supplyReceiveSave').textContent=i?'Receive '+supplyPackageLabel(qty||0,i.packageType):'Receive';
+}
+function openSupplyReceive(id){
+ const i=supplyFind(id);if(!i||i.archived)return;supplyReceiveTarget=id;
+ $('supplyReceiveName').textContent=i.name+' · '+supplyGroupName(i.groupId);$('supplyReceiveQtyLabel').textContent='NUMBER OF PACKAGES ('+i.packageType+')';$('supplyReceiveQty').value=1;$('supplyReceiveAmount').value=i.defaultQty??'';$('supplyReceiveNote').value='';
+ updateSupplyReceive();$('supplyReceiveDialog').showModal();
+}
+for(const id of ['supplyReceiveQty','supplyReceiveAmount'])$(id).addEventListener('input',updateSupplyReceive);
+$('supplyReceiveForm').onsubmit=e=>{
+ e.preventDefault();const s=supplyStore(),i=supplyFind(supplyReceiveTarget),qty=Number($('supplyReceiveQty').value),amount=supplyOptionalAmount('supplyReceiveAmount');
+ if(!i||i.archived||!Number.isSafeInteger(qty)||qty<1||qty>1000||!supplyValidQty(amount)||amount!==null&&!Number.isSafeInteger(qty*amount))return alert('Enter a valid quantity (1–1000 packages).');
+ const beforeTotal=supplyTotals(supplyRows(i.id));if(amount!==null&&!Number.isSafeInteger(beforeTotal.known+qty*amount))return alert('Quantity too large.');
+ const rows=[];for(let n=0;n<qty;n++){const row={id:supplyNewId(s.entries),itemId:i.id,amount,created:Date.now()};s.entries.push(row);rows.push(row)}
+ supplyRecord('Received',i,[],rows,$('supplyReceiveNote').value.trim());$('supplyReceiveDialog').close();supplyReceiveTarget=null;supplySave();
+};
+function supplyAmountGroups(id){
+ const map=new Map();for(const r of supplyRows(id).sort((a,b)=>a.created-b.created||String(a.id).localeCompare(String(b.id)))){const key=r.amount===null?'unknown':String(r.amount);if(!map.has(key))map.set(key,[]);map.get(key).push(r)}
+ return [...map].sort((a,b)=>a[0]==='unknown'?1:b[0]==='unknown'?-1:Number(a[0])-Number(b[0]));
+}
+function openSupplyMove(id){
+ const i=supplyFind(id);if(!i||i.archived||!supplyRows(id).length)return;supplyMoveTarget=id;
+ const groups=supplyAmountGroups(id);$('supplyMoveName').textContent=i.name+' · '+supplyGroupName(i.groupId);
+ $('supplyMoveRows').innerHTML=groups.map(([key,rows])=>`<div class="supplymove-row"><div><b>${key==='unknown'?'Units unknown':supplyNumber(Number(key))+' pcs / '+esc(i.packageType.toLowerCase())}</b><div class="muted">${esc(supplyPackageLabel(rows.length,i.packageType))} available</div></div><div class="stepper"><button type="button" class="secondary" onclick="stepQty(this,-1)">−</button><input type="number" data-smove="${esc(key)}" min="0" max="${rows.length}" step="1" required value="${groups.length===1?1:0}" aria-label="Packages to move" inputmode="numeric"><button type="button" class="secondary" onclick="stepQty(this,1)">+</button></div></div>`).join('');
+ $('supplyMoveNote').value='';updateSupplyMove();$('supplyMoveDialog').showModal();
+}
+function supplySelectedMove(){
+ const i=supplyFind(supplyMoveTarget);if(!i||i.archived)return null;
+ const groups=new Map(supplyAmountGroups(i.id)),chosen=[];const seen=new Set();
+ for(const input of $('supplyMoveRows').querySelectorAll('[data-smove]')){
+ const key=input.dataset.smove,rows=groups.get(key)||[],qty=Number(input.value);
+ if(seen.has(key)||input.value===''||!Number.isSafeInteger(qty)||qty<0||qty>rows.length)return null;seen.add(key);chosen.push(...rows.slice(0,qty));
+ }
+ return chosen;
+}
+function updateSupplyMove(){
+ const i=supplyFind(supplyMoveTarget);if(!i)return;const chosen=supplySelectedMove(),qty=chosen?.length||0,remaining=supplyRows(i.id).length-qty;
+ $('supplyMoving').textContent=supplyPackageLabel(qty,i.packageType);
+ $('supplyMoveRemaining').textContent=supplyPackageLabel(remaining,i.packageType);$('supplyMoveRemaining').style.color=remaining<=i.min?'#a65b17':'';
+ $('supplyMoveWarning').hidden=remaining>i.min||!qty;$('supplyMoveSave').disabled=!qty;
+}
+$('supplyMoveRows').addEventListener('input',updateSupplyMove);
+$('supplyMoveForm').onsubmit=e=>{
+ e.preventDefault();const s=supplyStore(),i=supplyFind(supplyMoveTarget),chosen=supplySelectedMove();
+ if(!i||!chosen?.length)return alert('Select at least one available package.');
+ const ids=new Set(chosen.map(r=>r.id));s.entries=s.entries.filter(r=>!ids.has(r.id));supplyRecord('Moved to production',i,chosen,[],$('supplyMoveNote').value.trim());$('supplyMoveDialog').close();supplyMoveTarget=null;supplySave();
+};
+function supplyRenderDetails(){
+ const i=supplyFind(supplyDetailsTarget);if(!i)return;
+ $('supplyDetailsTitle').textContent=i.name+' · Packages';
+ $('supplyDetailsRows').innerHTML=supplyRows(i.id).map(r=>`<div class="supply-list-row"><div><b>${r.amount===null?'Units unknown':supplyNumber(r.amount)+' pcs'}</b><div class="muted">${esc(dateFmt(r.created))}</div></div><div class="actions"><button class="secondary small" data-sact="correct" data-sid="${esc(r.id)}">Edit</button><button class="danger small" data-sact="removeRecord" data-sid="${esc(r.id)}">×</button></div></div>`).join('')||'<p class="muted">No packages on hand.</p>';
+}
+function openSupplyDetails(id){supplyDetailsTarget=id;supplyRenderDetails();$('supplyDetailsDialog').showModal()}
+function openSupplyCorrection(id,mode){
+ const r=supplyStore().entries.find(x=>x.id===id),i=r&&supplyFind(r.itemId);if(!i)return;
+ supplyCorrectionTarget=id;supplyCorrectionMode=mode;$('supplyCorrectionTitle').textContent=mode==='remove'?'Remove incorrect record':'Correct package';
+ $('supplyCorrectionSummary').textContent=i.name+' · '+(r.amount===null?'Units unknown':supplyNumber(r.amount)+' pcs');
+ $('supplyCorrectionAmountField').hidden=mode==='remove';$('supplyCorrectionAmount').disabled=mode==='remove';$('supplyCorrectionAmount').value=r.amount??'';$('supplyCorrectionReason').value='';$('supplyCorrectionSave').textContent=mode==='remove'?'Remove record':'Save correction';$('supplyCorrectionDialog').showModal();
+}
+$('supplyCorrectionForm').onsubmit=e=>{
+ e.preventDefault();const s=supplyStore(),r=s.entries.find(x=>x.id===supplyCorrectionTarget),i=r&&supplyFind(r.itemId),reason=$('supplyCorrectionReason').value.trim(),amount=supplyOptionalAmount('supplyCorrectionAmount');
+ if(!r||!i||!reason||!supplyValidQty(amount))return alert('Enter valid quantities and a reason.');
+ const before=clone(r);
+ if(supplyCorrectionMode==='remove'){s.entries=s.entries.filter(x=>x.id!==r.id);supplyRecord('Record removed',i,[before],[],reason)}
+ else{if(amount!==null&&!Number.isSafeInteger(supplyTotals(supplyRows(i.id)).known-(r.amount??0)+amount))return alert('Quantity too large.');r.amount=amount;supplyRecord('Quantity corrected',i,[before],[r],reason)}
+ $('supplyCorrectionDialog').close();supplyCorrectionTarget=null;supplySave();supplyRenderDetails();
+};
+function showSupplyReport(lowOnly){
+ const items=supplyActive(),shown=items.filter(i=>!lowOnly||supplyIsLow(i)),low=items.filter(supplyIsLow);
+ const groups=supplyGrouped(shown,(g,is)=>`<div class="batchgroup"><div class="batchheading">${esc(g.name)}</div><table class="supplyreporttable"><thead><tr><th>Material</th><th class="num">On hand</th><th class="num">Min.</th><th class="num">Pieces</th></tr></thead><tbody>${is.map(i=>{
+ const t=supplyTotals(supplyRows(i.id)),isLow=t.count<=i.min;
+ return `<tr class="${isLow?'low':''}"><td><b>${esc(i.name)}</b><small>${esc(i.packageType)}${isLow?' · Low stock':''}</small></td><td class="num ${isLow?'lowval':''}">${supplyNumber(t.count)}</td><td class="num">${supplyNumber(i.min)}</td><td class="num">${t.unknown?(t.known?supplyNumber(t.known)+'+':'—')+'<small>Unknown: '+t.unknown+'</small>':supplyNumber(t.known)}</td></tr>`
+ }).join('')}</tbody></table></div>`);
+ $('supplyReportBody').innerHTML=`<h2 class="reporttitle">${lowOnly?'Low Stock Report':'Supply Stock Report'}</h2><div class="reportdate">${esc(dateFmt(new Date()))} · Yard stock</div>
+ <p class="${low.length?'supplyLowNote':'muted'}">${low.length?plural(low.length,'material')+' at or below minimum stock':items.length?'No low stock materials':'No materials configured'}</p>
+ ${groups||(lowOnly?'<p class="empty">No low stock materials.</p>':'<p class="empty">No supply materials yet.</p>')}
+ <p class="muted">On hand and minimum are package counts. Unknown piece counts are marked separately. Production floor stock is excluded.</p>`;
+ $('supplyReportOptions').close();$('supplyReportDialog').showModal();
+}
+function openSupplyReport(){closeMenus();$('supplyReportOptions').showModal()}
+$('supplyReportBtn').onclick=openSupplyReport;$('supplyReportMenu').onclick=openSupplyReport;
+$('supplyFullReport').onclick=()=>showSupplyReport(false);$('supplyLowReport').onclick=()=>showSupplyReport(true);
+$('supplySearch').oninput=renderSupplies;$('supplyGroupFilter').onchange=renderSupplies;$('supplyStatusFilter').onchange=renderSupplies;
+$('supplyResetBtn').onclick=()=>{$('supplySearch').value='';$('supplyGroupFilter').value='';$('supplyStatusFilter').value='';renderSupplies()};
+$('supplyEditToggle').onclick=()=>{supplyEdit=!supplyEdit;closeMenus();renderSupplies()};
+$('supplyAddGroup').onclick=()=>{closeMenus();openSupplyGroup()};$('supplyAddItem').onclick=()=>{closeMenus();openSupplyItem()};
+document.querySelectorAll('[data-stab]').forEach(b=>b.onclick=()=>setSupplyTab(b.dataset.stab));
+$('supplyBody').onclick=async e=>{
+ const b=e.target.closest('[data-sact]');if(!b)return;const id=b.dataset.sid,a=b.dataset.sact;
+ if(a==='setup'){setSupplyTab('lists');supplyEdit=true;renderSupplies();return}
+ if(a==='receive')openSupplyReceive(id);
+ if(a==='move')openSupplyMove(id);
+ if(!supplyEdit)return;
+ if(a==='details')openSupplyDetails(id);
+ if(a==='newGroup')openSupplyGroup();if(a==='newItem')openSupplyItem();
+ if(a==='editGroup')openSupplyGroup(id);if(a==='editItem')openSupplyItem(id);
+ if(a==='removeGroup')await supplyRemoveGroup(id);if(a==='removeItem')await supplyArchive(id);
+ if(a==='restoreItem'){const i=supplyFind(id);if(i?.archived){i.archived=false;supplySave()}}
+};
+$('supplyDetailsRows').onclick=e=>{const b=e.target.closest('[data-sact]');if(!b||!supplyEdit)return;openSupplyCorrection(b.dataset.sid,b.dataset.sact==='removeRecord'?'remove':'edit')};
+function resetSuppliesUi(){
+ supplyTab='stock';supplyEdit=false;supplyCollapsed.clear();$('supplySearch').value='';$('supplyGroupFilter').value='';$('supplyStatusFilter').value='';document.querySelectorAll('[data-stab]').forEach(b=>b.classList.toggle('active',b.dataset.stab==='stock'));
+}
+
+renderSupplies();switchModule('orders');
 </script><dialog id="deliveryBlocked"><div class="modal"><h2>Delivery type is in use</h2><p>Reassign these orders before removing this delivery type.</p><div id="deliveryBlockedRows"></div><div class="formfoot"><button onclick="this.closest('dialog').close()">OK</button></div></div></dialog>
 </body></html>
